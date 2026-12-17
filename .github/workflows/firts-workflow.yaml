@@ -1,25 +1,29 @@
 name: First Workflow
-on: [push]
 jobs:
   run-shell-commands:
     runs-on: ubuntu-latest
     steps:
-      - name: echo a string
-        run: echo "Hellow World"
-      - name: Multiline Commands
-        run: |
-          node -v
-          npm -v
+    - name: echo a string
+      run: echo "Hellow World"
+    - name: Multiline Commands
+      run: 'node -v
+
+        npm -v
+
+        '
   parallel-job-macos:
     runs-on: macos-latest
     steps:
-      - name: View SW Version
-        run: sw_vers
+    - name: View SW Version
+      run: sw_vers
   dependant-job:
-     runs-on: windows-latest
-     needs: run-shell-commands
-     steps:
-       - name: echo a string
-         run: Write-Output "Windows String"
-       - name: Error Step
-         run: doesnotexists
+    runs-on: windows-latest
+    needs: run-shell-commands
+    steps:
+    - name: echo a string
+      run: Write-Output "Windows String"
+    - name: Error Step
+      run: doesnotexists
+'on':
+  push: null
+  workflow_dispatch: null
