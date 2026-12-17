@@ -23,7 +23,7 @@ jobs:
     - name: echo a string
       run: Write-Output "Windows String"
     - name: Error Step
-      run: doesnotexists
+      run: doesnotexistsss
 'on':
   push: null
   workflow_dispatch: null
